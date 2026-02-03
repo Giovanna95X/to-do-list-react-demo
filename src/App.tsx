@@ -1,34 +1,45 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div>
+      <h1>To-Do List</h1>
+      <div className="bg-bg w-130 rounded-md shadow-md p-4">
+        <div className="flex items-center justify-between mb-2">
+          <input className="bg-card border border-border rounded-md p-2 mr-4 flex-1" placeholder="Add a new task" />
+          <button className="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-hover">Add</button>
+        </div>
+        <div className="flex items-center justify-between mb-2">
+          <div className="flex items-center">
+            <div className="mr-2">left</div>
+            <div className="statistics-label">complete</div>
+          </div>
+          <div className="flex items-center">
+            <button className="filter-button rounded-full active:filter-button-active mr-2">All</button>
+            <button className="filter-button rounded-full active:filter-button-active mr-2">Active</button>
+            <button className="filter-button rounded-full active:filter-button-active">Completed</button>
+          </div>
+        </div>
+        <div className="flex items-center mb-2">
+          <button className="filter-button rounded-md hover:filter-button-hover mr-2">Mark all done</button>
+          <button className="filter-button rounded-md hover:filter-button-hover mr-2">Clear completed</button>
+          <button className="filter-button rounded-md hover:filter-button-hover">Clear all</button>
+        </div>
+        <div>
+          <div className="todo-card">
+            <input type="checkbox" className="w-5 h-5" />
+            <span>Task 1</span>
+            <div>
+              <button className="filter-button rounded-md hover:filter-button-hover mr-2">Edit</button>
+              <button className="filter-button rounded-md hover:filter-button-hover">X</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </div >
   )
 }
 
